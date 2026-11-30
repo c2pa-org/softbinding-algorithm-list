@@ -1408,5 +1408,18 @@
             "contact": "info@lumid.tech",
             "informationalUrl": "https://lumid.tech/fingerprinting"
         }
+    },
+    {
+        "alg": "ai.trufo.pawprint.llm-text",
+        "type": "watermark",
+        "decodedMediaTypes": [
+            "text"
+        ],
+        "entryMetadata": {
+            "description": "PawPrint for Text is a distortion-free sampling-time watermark for LLM-generated text. It adjusts candidate token logits in a single forward pass, preserving the model output distribution and achieving Pareto-frontier detection vs. fixed-key diversity with negligible serving overhead (<0.3% per step in vLLM) and native speculative-decoding compatibility. Detection with a secret key identifies watermarked AI-generated text for provenance attribution at a configurable target FPR.",
+            "dateEntered": "2026-11-30T00:00:00Z",
+            "contact": "support@trufo.ai",
+            "informationalUrl": "https://trufo.ai/research/pawprint-for-text"
+        }
     }
 ]
