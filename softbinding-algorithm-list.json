@@ -1408,5 +1408,21 @@
             "contact": "info@lumid.tech",
             "informationalUrl": "https://lumid.tech/fingerprinting"
         }
+    },
+    {
+        "alg": "com.a21social.videoseal.1",
+        "type": "watermark",
+        "decodedMediaTypes": [
+            "video"
+        ],
+        "encodedMediaTypes": [
+            "video/mp4"
+        ],
+        "entryMetadata": {
+            "description": "A21 Social deployment of Meta FAIR's Video Seal 1.0 invisible video watermark. Embeds a 256-bit payload (64-bit A21 Social prefix + 192-bit per-video identifier) into the luma plane of every AI-generated dealer video before C2PA signing; the identifier resolves to the video's page and its signed original, so its C2PA manifest can be recovered after re-encoding or metadata stripping (EU AI Act Art. 50(2) second marking layer).",
+            "dateEntered": "2026-12-03T00:00:00Z",
+            "contact": "hello@a21social.com",
+            "informationalUrl": "https://a21social.com/provenance"
+        }
     }
 ]
