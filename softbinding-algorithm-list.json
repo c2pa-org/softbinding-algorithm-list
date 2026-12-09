@@ -1408,5 +1408,24 @@
             "contact": "info@lumid.tech",
             "informationalUrl": "https://lumid.tech/fingerprinting"
         }
+    },
+    {
+        "alg": "com.widar.watermark.1",
+        "type": "watermark",
+        "decodedMediaTypes": [
+            "audio",
+            "image",
+            "text",
+            "video"
+        ],
+        "entryMetadata": {
+            "description": "widar invisible watermark for AI-generated images, audio, video and text; its identifier recovers the original C2PA manifest through widar's soft binding resolution API",
+            "dateEntered": "2026-12-08T00:00:00.000Z",
+            "contact": "security@bynn.com",
+            "informationalUrl": "https://widar.com/c2pa/recover"
+        },
+        "softBindingResolutionApis": [
+            "https://api.widar.com/c2pa/softbinding"
+        ]
     }
 ]
