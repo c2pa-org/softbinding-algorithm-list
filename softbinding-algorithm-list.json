@@ -1408,5 +1408,45 @@
             "contact": "info@lumid.tech",
             "informationalUrl": "https://lumid.tech/fingerprinting"
         }
+    },
+    {
+        "alg": "ai.wazza.videoseal.1",
+        "type": "watermark",
+        "decodedMediaTypes": [
+            "image",
+            "video"
+        ],
+        "encodedMediaTypes": [
+            "image/png",
+            "image/jpeg",
+            "image/webp",
+            "video/mp4",
+            "video/quicktime"
+        ],
+        "entryMetadata": {
+            "description": "Wazza Pro deployment of Meta FAIR's Video Seal 1.0 invisible watermark (256-bit model, MIT, weights unchanged) in every AI-generated picture and video frame. The first 128 message bits are a fixed tag, the ASCII bytes 'wazza.ai/mark/v1'; the last 128 bits are the file's mark id, a random UUID that the file's C2PA manifest also carries (assertion ai.wazza.mark) and that resolves to the record of how the file was made (EU AI Act Art. 50(2) second marking layer).",
+            "dateEntered": "2026-12-05T00:00:00Z",
+            "contact": "info@wazza.ai",
+            "informationalUrl": "https://app.wazza.ai/check#interop"
+        }
+    },
+    {
+        "alg": "ai.wazza.audioseal.1",
+        "type": "watermark",
+        "decodedMediaTypes": [
+            "audio"
+        ],
+        "encodedMediaTypes": [
+            "audio/mpeg",
+            "audio/wav",
+            "audio/flac",
+            "audio/mp4"
+        ],
+        "entryMetadata": {
+            "description": "Wazza Pro deployment of Meta FAIR's AudioSeal 0.2 invisible audio watermark (16-bit message, MIT, weights unchanged) in AI-generated sound effects, music, voices and dubs. The message is the ASCII bytes 'Wz' for every file, so a match means 'made with AI by Wazza Pro'; the file's mark id is in its C2PA manifest (assertion ai.wazza.mark).",
+            "dateEntered": "2026-12-05T00:00:00Z",
+            "contact": "info@wazza.ai",
+            "informationalUrl": "https://app.wazza.ai/check#interop"
+        }
     }
 ]
