@@ -1410,6 +1410,7 @@
         }
     },
     {
+        "identifier": 85,
         "alg": "com.a21social.videoseal.1",
         "type": "watermark",
         "decodedMediaTypes": [
