@@ -12,9 +12,13 @@
         "entryMetadata": {
             "description": "Digimarc Validate Digital Watermarking algorithm",
             "dateEntered": "2024-05-17T17:00:00.000Z",
+            "dateLastUpdated": "2026-12-14T10:50:58Z",
             "contact": "info@digimarc.com",
             "informationalUrl": "https://www.digimarc.com/products/digital-content-authentication"
-        }
+        },
+        "softBindingResolutionApis": [
+            "https://c2pa.api.dmrc.app/sbr"
+        ]
     },
     {
         "identifier": 2,
