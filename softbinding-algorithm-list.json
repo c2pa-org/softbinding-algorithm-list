@@ -1469,6 +1469,7 @@
         }
     },
     {
+        "identifier": 88,
         "alg": "com.widar.watermark.1",
         "type": "watermark",
         "decodedMediaTypes": [

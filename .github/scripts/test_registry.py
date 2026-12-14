@@ -8,7 +8,7 @@ import unittest
 
 from jsonschema import ValidationError
 
-from registry import LIST, SCHEMA, assign_identifiers, validate
+from registry import LIST, SCHEMA, assign_identifiers, merge_new_entries, validate
 
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMA_VALUE = json.loads((ROOT / SCHEMA).read_text())
@@ -25,6 +25,40 @@ def entry(alg="com.example.first", identifier=1):
 
 
 class RegistryTests(unittest.TestCase):
+    def test_merge_preserves_target_updates_and_discards_provisional_ids(self):
+        old = entry()
+        updated = dict(old, deprecated=True)
+        published = [updated, entry("com.example.merged", 2)]
+        proposed = [old, entry("com.example.new", 2)]
+        before = copy.deepcopy((proposed, published))
+        result = merge_new_entries(proposed, [old], published)
+        self.assertEqual(result[:2], published)
+        self.assertNotIn("identifier", result[-1])
+        self.assertEqual((proposed, published), before)
+        validate(result, SCHEMA_VALUE, published, submission=True)
+
+    def test_merge_rejects_amendments_removals_and_duplicate_additions(self):
+        old = entry()
+        new = entry("com.example.new", None)
+        for proposed in [[dict(old, deprecated=True), new], [new], [old, new, new]]:
+            with self.subTest(proposed=proposed), self.assertRaises(ValueError):
+                merge_new_entries(proposed, [old], [old])
+
+    def test_merge_handles_an_already_published_registration(self):
+        old = entry()
+        new = entry("com.example.new", 7)
+        published = [old, new]
+        proposed = [old, dict(new, identifier=2)]
+        self.assertEqual(merge_new_entries(proposed, [old], published), published)
+        proposed[-1]["entryMetadata"] = dict(new["entryMetadata"], description="Different")
+        with self.assertRaisesRegex(ValueError, "already published"):
+            merge_new_entries(proposed, [old], published)
+
+    def test_merge_preserves_target_removals(self):
+        old = entry()
+        new = entry("com.example.new", None)
+        self.assertEqual(merge_new_entries([old, new], [old], []), [new])
+
     def test_missing_id_only_allowed_for_new_submission(self):
         old = entry()
         proposed = [old, entry("com.example.new", None)]
@@ -122,6 +156,78 @@ class CommandTests(unittest.TestCase):
         return subprocess.run([sys.executable, str(ROOT / ".github/scripts/registry.py"),
                                "--base-ref", "published", *args], cwd=self.root,
                               capture_output=True, text=True)
+
+    def start_conflict(self, proposed=None):
+        if proposed is not None:
+            self.list.write_text(json.dumps(proposed))
+        self.git("add", LIST)
+        self.git("commit", "-qm", "Proposed registration")
+        self.git("checkout", "-qb", "target", "published")
+        self.list.write_text(json.dumps([dict(entry(), deprecated=True),
+                                        entry("com.example.merged", 2)]))
+        self.git("add", LIST)
+        self.git("commit", "-qm", "Concurrent registration")
+        self.git("branch", "-f", "published")
+        self.git("checkout", "-")
+        result = subprocess.run(["git", "merge", "--no-commit", "published"],
+                                cwd=self.root, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertTrue(self.git("ls-files", "--unmerged", "--", LIST).stdout)
+
+    def test_resolve_merge_then_assign(self):
+        self.start_conflict()
+        head = self.git("rev-parse", "HEAD").stdout
+        index = self.git("ls-files", "--stage").stdout
+        result = self.command("--resolve-merge")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        resolved = json.loads(self.list.read_text())
+        self.assertEqual([e["alg"] for e in resolved],
+                         ["com.example.first", "com.example.merged", "com.example.new"])
+        self.assertTrue(resolved[0]["deprecated"])
+        self.assertNotIn("identifier", resolved[-1])
+        self.assertEqual(self.git("rev-parse", "HEAD").stdout, head)
+        self.assertEqual(self.git("ls-files", "--stage").stdout, index)
+        self.git("add", LIST)
+        self.git("commit", "-qm", "Merge published list")
+        assigned = self.command("--assign")
+        self.assertEqual(assigned.returncode, 0, assigned.stderr)
+        self.assertIn("com.example.new: 3", assigned.stdout)
+        self.assertEqual(self.command().returncode, 0)
+
+    def test_resolve_merge_refuses_to_overwrite_manual_edits(self):
+        self.start_conflict()
+        self.list.write_text(self.list.read_text() + "\nManual edit\n")
+        before = self.list.read_text()
+        result = self.command("--resolve-merge")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("manually edited", result.stderr)
+        self.assertEqual(self.list.read_text(), before)
+
+    def test_resolve_merge_requires_matching_pending_merge(self):
+        before = self.list.read_text()
+        self.assertNotEqual(self.command("--resolve-merge").returncode, 0)
+        self.assertEqual(self.list.read_text(), before)
+        self.start_conflict()
+        self.git("branch", "other-base", "HEAD")
+        before = self.list.read_text()
+        result = self.command("--resolve-merge", "--base-ref", "other-base")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(self.list.read_text(), before)
+
+    def test_resolve_merge_rejects_invalid_or_amended_entries_without_writing(self):
+        for proposed in [
+            [dict(entry(), deprecated=True), entry("com.example.new", None)],
+            [entry(), dict(entry("com.example.new", None), type="invalid")],
+        ]:
+            with self.subTest(proposed=proposed):
+                self.start_conflict(proposed)
+                before = self.list.read_text()
+                self.assertNotEqual(self.command("--resolve-merge").returncode, 0)
+                self.assertEqual(self.list.read_text(), before)
+                self.git("merge", "--abort")
+                self.git("branch", "-D", "target")
+                self.git("reset", "--hard", "HEAD~1")
+                self.git("branch", "-f", "published", "HEAD")
 
     def test_submission_then_assignment_then_strict_validation(self):
         before = self.list.read_text()
