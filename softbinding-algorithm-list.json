@@ -1427,6 +1427,7 @@
         }
     },
     {
+        "identifier": 86,
         "alg": "ai.wazza.videoseal.1",
         "type": "watermark",
         "decodedMediaTypes": [
@@ -1448,6 +1449,7 @@
         }
     },
     {
+        "identifier": 87,
         "alg": "ai.wazza.audioseal.1",
         "type": "watermark",
         "decodedMediaTypes": [
