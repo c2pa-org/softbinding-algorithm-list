@@ -31,7 +31,8 @@
                             "results": {
                                 "url": "https://example.com/softbinding/alg1/benchmark-results.json",
                                 "alg": "sha256",
-                                "hash": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+                                "hash": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+                                "hashCreatedAt": "2026-07-10T14:30:00Z"
                             }
                         }
                     ]
@@ -179,6 +180,11 @@
                                             "type": "string",
                                             "pattern": "^[A-Fa-f0-9]+$",
                                             "description": "Digest of the benchmark results content computed using alg, encoded as hexadecimal rather than the CBOR byte string used in the C2PA specification"
+                                        },
+                                        "hashCreatedAt": {
+                                            "type": "string",
+                                            "format": "date-time",
+                                            "description": "Date and time when the hash of the benchmark results content was computed, expressed as an RFC 3339 timestamp"
                                         }
                                     },
                                     "dependentRequired": {
@@ -186,6 +192,10 @@
                                             "hash"
                                         ],
                                         "hash": [
+                                            "alg"
+                                        ],
+                                        "hashCreatedAt": [
+                                            "hash",
                                             "alg"
                                         ]
                                     },
