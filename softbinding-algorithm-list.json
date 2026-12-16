@@ -1487,5 +1487,25 @@
         "softBindingResolutionApis": [
             "https://api.widar.com/c2pa/softbinding"
         ]
+    },
+    {
+        "alg": "ai.pruna.watermark.vision.1",
+        "type": "watermark",
+        "decodedMediaTypes": [
+            "image",
+            "video"
+        ],
+        "encodedMediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "video/mp4"
+        ],
+        "entryMetadata": {
+            "description": "Pruna AI invisible watermark for AI-generated images and videos. Every output carries the same 256-bit payload, and the soft-binding value is the SHA-256 of that payload. A match identifies Pruna-generated content and resolves to Pruna's signed C2PA credential.",
+            "dateEntered": "2026-12-16T00:00:00.000Z",
+            "contact": "safety@pruna.ai",
+            "informationalUrl": "https://docs.api.pruna.ai/guides/p-watermark-c2pa"
+        }
     }
 ]
