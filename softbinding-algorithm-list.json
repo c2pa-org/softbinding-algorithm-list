@@ -1487,5 +1487,18 @@
         "softBindingResolutionApis": [
             "https://api.widar.com/c2pa/softbinding"
         ]
+    },
+    {
+        "alg": "works.both.bothx.audio.v1",
+        "type": "watermark",
+        "decodedMediaTypes": [
+            "audio"
+        ],
+        "entryMetadata": {
+            "description": "bothX audio watermark from both WORKS Inc. A receiver extracts an opaque reference from decoded audio to recover the corresponding C2PA Manifest Store from an authorized repository.",
+            "dateEntered": "2026-12-19T23:28:44Z",
+            "contact": "thomas@both.works",
+            "informationalUrl": "https://github.com/both-works/bothx-audio"
+        }
     }
 ]
