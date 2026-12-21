@@ -137,7 +137,7 @@
                             "properties": {
                                 "description": {
                                     "type": "string",
-                                    "description": "Human readable description of the algorithm"
+                                    "description": "Human readable description of the benchmark"
                                 },
                                 "coveredMediaTypes": {
                                     "type": "array",
@@ -203,39 +203,60 @@
                                         {
                                             "if": {
                                                 "properties": {
-                                                    "alg": { "const": "sha256" }
+                                                    "alg": {
+                                                        "const": "sha256"
+                                                    }
                                                 },
-                                                "required": ["alg"]
+                                                "required": [
+                                                    "alg"
+                                                ]
                                             },
                                             "then": {
                                                 "properties": {
-                                                    "hash": { "minLength": 64, "maxLength": 64 }
+                                                    "hash": {
+                                                        "minLength": 64,
+                                                        "maxLength": 64
+                                                    }
                                                 }
                                             }
                                         },
                                         {
                                             "if": {
                                                 "properties": {
-                                                    "alg": { "const": "sha384" }
+                                                    "alg": {
+                                                        "const": "sha384"
+                                                    }
                                                 },
-                                                "required": ["alg"]
+                                                "required": [
+                                                    "alg"
+                                                ]
                                             },
                                             "then": {
                                                 "properties": {
-                                                    "hash": { "minLength": 96, "maxLength": 96 }
+                                                    "hash": {
+                                                        "minLength": 96,
+                                                        "maxLength": 96
+                                                    }
                                                 }
                                             }
                                         },
                                         {
                                             "if": {
                                                 "properties": {
-                                                    "alg": { "const": "sha512" }
+                                                    "alg": {
+                                                        "const": "sha512"
+                                                    }
                                                 },
-                                                "required": ["alg"]
+                                                "required": [
+                                                    "alg"
+                                                ]
                                             },
                                             "then": {
                                                 "properties": {
-                                                    "hash": { "minLength": 128, "maxLength": 128 }
+                                                    "hash": {
+                                                        "minLength": 128,
+                                                        "maxLength": 128
+                                                    }
                                                 }
                                             }
                                         }
