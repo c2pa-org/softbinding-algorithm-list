@@ -1487,5 +1487,40 @@
         "softBindingResolutionApis": [
             "https://api.widar.com/c2pa/softbinding"
         ]
+    },
+    {
+        "alg": "com.disclosary.videoseal.1",
+        "type": "watermark",
+        "decodedMediaTypes": [
+            "video"
+        ],
+        "encodedMediaTypes": [
+            "video/mp4",
+            "video/quicktime"
+        ],
+        "entryMetadata": {
+            "description": "Disclosary deployment of Meta FAIR's Video Seal 1.0 invisible video watermark (TorchScript y_256b_img.jit, 256-bit model, MIT, weights unchanged), embedded in AI-generated video that Disclosary signs for its customers. The 256-bit message is a random 64-bit soft-binding id repeated four times; a decoder takes the majority of each bit across the four copies. The id, as 16 lowercase hexadecimal characters, is the value of the c2pa.soft-binding assertion in the file's C2PA manifest, and Disclosary's verification service resolves it to that manifest's record.",
+            "dateEntered": "2026-12-24T00:00:00Z",
+            "contact": "support@disclosary.com",
+            "informationalUrl": "https://disclosary.com/docs/soft-bindings"
+        }
+    },
+    {
+        "alg": "com.disclosary.audioseal.1",
+        "type": "watermark",
+        "decodedMediaTypes": [
+            "audio"
+        ],
+        "encodedMediaTypes": [
+            "audio/mpeg",
+            "audio/wav",
+            "audio/mp4"
+        ],
+        "entryMetadata": {
+            "description": "Disclosary deployment of Meta FAIR's AudioSeal 0.2.1 invisible audio watermark (audioseal_wm_16bits generator and audioseal_detector_16bits detector, MIT, weights unchanged), embedded in AI-generated audio that Disclosary signs for its customers. The 16-bit message is the same for every file of one Disclosary workspace: the first 16 bits of the SHA-256 of the workspace's id. It narrows a lookup to that workspace's files, and an audio fingerprint then identifies the file. The file's random 64-bit soft-binding id, as 16 lowercase hexadecimal characters, is the value of the c2pa.soft-binding assertion in its C2PA manifest, and Disclosary's verification service resolves it to that manifest's record.",
+            "dateEntered": "2026-12-24T00:00:00Z",
+            "contact": "support@disclosary.com",
+            "informationalUrl": "https://disclosary.com/docs/soft-bindings"
+        }
     }
 ]
