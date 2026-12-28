@@ -1487,5 +1487,18 @@
         "softBindingResolutionApis": [
             "https://api.widar.com/c2pa/softbinding"
         ]
+    },
+    {
+        "alg": "com.fairfate.colorbind.clean.1",
+        "type": "watermark",
+        "decodedMediaTypes": [
+            "image"
+        ],
+        "entryMetadata": {
+            "description": "ColorBind Clean embeds a registration-specific watermark through subtle changes to image colors. FairFate uses the registered original to extract and verify the watermark and locate the corresponding C2PA Manifest Store.",
+            "dateEntered": "2026-12-28T14:54:29Z",
+            "contact": "martin@fairfate.com",
+            "informationalUrl": "https://watermark.fairfate.com/colorbind-v1.html#clean-v1"
+        }
     }
 ]
