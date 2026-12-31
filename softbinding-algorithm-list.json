@@ -1487,5 +1487,42 @@
         "softBindingResolutionApis": [
             "https://api.widar.com/c2pa/softbinding"
         ]
+    },
+    {
+        "alg": "ai.pruna.watermark.vision.1",
+        "type": "watermark",
+        "decodedMediaTypes": [
+            "image",
+            "video"
+        ],
+        "encodedMediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "video/mp4"
+        ],
+        "entryMetadata": {
+            "description": "Pruna AI invisible watermark for AI-generated images and videos. Every output carries the same 256-bit payload, and the soft-binding value is the SHA-256 of that payload. A match identifies Pruna-generated content and resolves to Pruna's signed C2PA credential.",
+            "dateEntered": "2026-12-16T00:00:00.000Z",
+            "contact": "safety@pruna.ai",
+            "informationalUrl": "https://docs.api.pruna.ai/guides/p-watermark-c2pa"
+        }
+    },
+    {
+        "alg": "ai.pruna.watermark.audio.1",
+        "type": "watermark",
+        "decodedMediaTypes": [
+            "audio",
+            "video"
+        ],
+        "encodedMediaTypes": [
+            "video/mp4"
+        ],
+        "entryMetadata": {
+            "description": "Pruna AI deployment of Meta FAIR's AudioSeal 0.2.2 invisible audio watermark (16-bit message, MIT, weights unchanged) in the sound that Pruna's video models generate. The message is 0x8AEA for every file, and the soft-binding value is those two bytes. A match is a label for Pruna-generated sound, not proof of origin.",
+            "dateEntered": "2026-12-31T00:00:00.000Z",
+            "contact": "safety@pruna.ai",
+            "informationalUrl": "https://docs.api.pruna.ai/guides/p-watermark-c2pa"
+        }
     }
 ]
